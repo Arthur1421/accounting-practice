@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Financial statement practice</title>
+  <meta name="description" content="Generate journal entries and practice preparing an income statement, a balance sheet, and a statement of cash flows.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">Accounting practice</p>
+      <h1>Financial statement practice</h1>
+      <p class="lede">Generate a year of journal entries for a fictional company, then prepare its income statement, balance sheet, and statement of cash flows. Check your work line by line.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card controls no-print" aria-label="Problem settings">
+      <div class="field">
+        <label for="level">Difficulty</label>
+        <select id="level"></select>
+        <p class="hint" id="level-description"></p>
+      </div>
+      <div class="field">
+        <label for="seed">Problem number</label>
+        <input id="seed" type="text" inputmode="numeric" autocomplete="off">
+        <p class="hint">Share this number to give someone the same problem.</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="new-problem">Generate new problem</button>
+        <button type="button" class="btn" id="load-problem">Load problem number</button>
+        <button type="button" class="btn" id="print">Print</button>
+      </div>
+    </section>
+
+    <section id="problem" aria-live="polite"></section>
+
+    <section id="worksheets" class="card">
+      <h2>Your statements</h2>
+      <p class="hint">Choose the line item for each empty row, then enter its amount. Within a section, line items can go in any order. Some choices in each list don’t belong on the statement.</p>
+      <p class="hint">Enter whole-dollar amounts. You can type commas, a dollar sign, a minus sign, or parentheses for negative numbers. Totals marked ± must have the correct sign, and so must cash flow adjustments.</p>
+      <div class="tabs no-print" role="tablist" id="tabs"></div>
+      <div id="panels"></div>
+      <div id="report-bar" class="report-bar no-print">
+        <p id="report-status" aria-live="polite"></p>
+        <button type="button" class="btn btn-primary" id="create-report" disabled>Create report</button>
+      </div>
+    </section>
+
+    <section id="report" class="card report-card" aria-labelledby="report-title" hidden>
+      <div class="report-toolbar no-print">
+        <h2 id="report-title" tabindex="-1">Your report</h2>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="print-report">Print or save as PDF</button>
+          <button type="button" class="btn" id="download-report">Download HTML file</button>
+          <button type="button" class="btn" id="close-report">Close report</button>
+        </div>
+      </div>
+      <div id="report-body"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="wrap">
+      <p>All companies and transactions are fictional and randomly generated.</p>
+    </div>
+  </footer>
+
+  <script src="js/generator.js"></script>
+  <script src="js/statements.js"></script>
+  <script src="js/report.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
